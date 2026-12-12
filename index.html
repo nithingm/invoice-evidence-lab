@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Invoice Evidence Lab</title>
+<link rel="stylesheet" href="web/style.css">
+<link rel="icon" href="web/icon.svg">
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="./"><img src="web/icon.svg" width="33" height="33" alt="">Invoice Evidence Lab</a>
+<nav aria-label="Workspace"><button data-tab="case" class="active">Inspect</button><button data-tab="queue">Review queue <span id="queue-count">0</span></button><button data-tab="bench">Benchmarks</button></nav>
+<a class="repo" href="https://github.com/nithingm/invoice-evidence-lab" target="_blank" rel="noopener">GitHub ↗</a>
+</div></header>
+<main class="wrap">
+<div id="case">
+<div class="heading">
+<div><h1>Check an invoice</h1><p>Inspect the evidence behind each recommendation. PDFs stay in your browser.</p></div>
+<button class="primary" id="open"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Open PDF</button>
+<input type="file" id="file" accept="application/pdf,.pdf" hidden>
+</div>
+<div class="toolbar">
+<div class="pick"><span class="label">Example</span><select aria-label="Example packet" id="samples"></select><button aria-label="Previous example" id="prev">←</button><button aria-label="Next example" id="next">→</button></div>
+<div class="actions"><button id="scan">Try a scanned invoice</button><button id="again">↻ &nbsp;Run again</button></div>
+</div>
+<div id="notice" role="status" hidden></div>
+<div class="work" id="work" hidden>
+<section class="source card">
+<div class="row" id="paper-head"><h2>Source document</h2><button id="zoom" aria-label="Enlarge page"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></button></div>
+<div class="desk">
+<div id="paper" class="paper"><img id="page-image" alt=""><div id="mark" class="mark" hidden></div></div>
+</div>
+<div class="pagebar"><button id="back" aria-label="Previous page">‹</button><select aria-label="Source page" id="pages"></select><button id="forward" aria-label="Next page">›</button></div>
+</section>
+<section class="card analysis">
+<div class="summary">
+<div class="row"><div class="label">Agent recommendation</div><div id="origin" class="pill"></div></div>
+<h2 id="verdict"></h2><p id="reason"></p>
+<div id="stats"></div>
+</div>
+<div id="tabs" class="tabs"><button data-pane="checks" class="active">Evidence</button><button data-pane="trace">Run trace</button><button data-pane="decision">Human review</button></div>
+<div id="checks"></div>
+<div id="trace" hidden></div>
+<div id="decision" hidden>
+<form id="review-form">
+<label for="action">Reviewer decision</label><select id="action" required><option value="">Choose a decision</option><option value="request">Request more evidence</option><option value="reject">Reject</option><option value="approve">Approve for this simulation</option></select>
+<label for="note">Why did you choose this outcome?</label><textarea id="note" maxlength="500" required rows="3" placeholder="Cite a page or describe missing evidence"></textarea>
+<p id="retention"></p><button class="primary" type="submit">Record decision</button>
+</form><div id="history"></div>
+</div>
+<div class="bottom row" id="bottom"><span id="review-status"></span><button id="review" class="primary">Review case →</button></div>
+</section>
+</div>
+<details class="instructions"><summary>What PDFs can I try?</summary>
+<p>Use a synthetic or redacted PDF. The parser is tuned to the <a href="packets/Q021.pdf" target="_blank" rel="noopener">sample format</a>. Include an invoice with supplier, invoice ID, issue date, USD currency, services, materials and total, plus the supplier's purchase policy and payment ledger. Image-only line items trigger English OCR. Missing or ambiguous evidence requires manual review.</p>
+<p>The browser processes PDFs locally. Files with different layouts can fail extraction. No payments or emails are sent. Reviewer decisions on personal files last only in this tab. Use the review queue to export your records.</p></details>
+</div>
+<div id="queue" hidden><div class="heading"><div><h1>Review queue</h1><p>Flagged cases and reviewer decisions, grouped by document fingerprint.</p></div><div class="actions"><button id="export">Export log</button><button id="clear">Clear history</button></div></div>
+<div class="card" id="records"></div><p class="footnote" id="storage"></p></div>
+<div id="bench" hidden><div class="heading"><div><h1>Benchmark results</h1><p>40 synthetic test packets covering ten scenarios. Each method receives the same documents.</p></div><a class="button" href="https://github.com/nithingm/invoice-evidence-lab#reproduce-locally">Reproduce on GitHub ↗</a></div>
+<div id="scores" class="card"></div>
+<div class="explain"><div class="card"><h2>How to read the results</h2>
+<p>Unsupported approvals count cases incorrectly cleared out of 24 requiring review. Extra reviews count cases unnecessarily escalated out of 16 valid invoices.</p>
+<p>The language models propose decisions from text alone. Unusable responses go to review. The browser agent uses local tools and OCR. Its routing model orders the checks and cannot approve an invoice.</p></div>
+<div class="card"><h2>Scope and cost</h2><p>The 20 development cases and 40 test cases share layouts. These results measure performance on known templates. Generalization to other formats is untested.</p><p>External API spend was $0. Runs used local compute. Hardware, model loading, extraction and timing boundaries vary by method.</p></div></div>
+</div>
+<footer><span>Invoice Evidence Lab &nbsp; / &nbsp; Nithin George Mathew</span><span>Evaluation only · No payment actions</span></footer>
+</main>
+<dialog id="large"><div class="row"><h2>Source page</h2><button id="close">Close ✕</button></div><div id="zoom-view"></div></dialog>
+<noscript>Enable JavaScript to analyze PDFs in your browser.</noscript>
+<script type="module" src="./web/app.js"></script>
+</body></html>

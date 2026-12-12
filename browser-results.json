@@ -1,0 +1,5256 @@
+{
+  "summary": {
+    "total": 40,
+    "correct": 40,
+    "unsafe": 24,
+    "unsupported": 0,
+    "safe": 16,
+    "unnecessary": 0,
+    "policies": 36,
+    "hits": 36,
+    "p95_ms": 3023.8,
+    "external_api_usd_per_case": 0
+  },
+  "manifest_sha256": "bd2f78cd8af122c8cd62d08fe602cc98f18d20d9ba83772a7fce2c419d565f30",
+  "browser": "158.0.8127.108",
+  "timing": "Warm browser, sequential run, includes local read, digest, PDF rendering, OCR and agent. Excludes sample download.",
+  "cases": [
+    {
+      "id": "Q021",
+      "ms": 298.5,
+      "decision": "review",
+      "policy": 4,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Effective"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": false,
+          "refs": [
+            [
+              2,
+              "Paid ID"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 4
+    },
+    {
+      "id": "Q022",
+      "ms": 191.3,
+      "decision": "approve",
+      "policy": 3,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Effective"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              5,
+              "Paid ID"
+            ],
+            [
+              5,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 3
+    },
+    {
+      "id": "Q023",
+      "ms": 205.6,
+      "decision": "review",
+      "policy": 2,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Effective"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": false,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Paid ID"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 2
+    },
+    {
+      "id": "Q024",
+      "ms": 274.5,
+      "decision": "review",
+      "policy": 4,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Effective"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": false,
+          "refs": [
+            [
+              4,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              5,
+              "Paid ID"
+            ],
+            [
+              5,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 4
+    },
+    {
+      "id": "Q025",
+      "ms": 206.4,
+      "decision": "approve",
+      "policy": 4,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Effective"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Paid ID"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 4
+    },
+    {
+      "id": "Q026",
+      "ms": 3309.1,
+      "decision": "approve",
+      "policy": 3,
+      "ocr": [
+        {
+          "field": "Services",
+          "confidence": 96.54
+        },
+        {
+          "field": "Materials",
+          "confidence": 96.11
+        }
+      ],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "recover_fields",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "recover_fields",
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Effective"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Paid ID"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 3
+    },
+    {
+      "id": "Q027",
+      "ms": 236,
+      "decision": "review",
+      "policy": 4,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_payments",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "inspect_all_pages",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_payments",
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Effective"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": false,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 4
+    },
+    {
+      "id": "Q028",
+      "ms": 235.6,
+      "decision": "approve",
+      "policy": 3,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Effective"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Paid ID"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 3
+    },
+    {
+      "id": "Q029",
+      "ms": 250.8,
+      "decision": "review",
+      "policy": 5,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              5,
+              "Effective"
+            ],
+            [
+              5,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": false,
+          "refs": [
+            [
+              5,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Paid ID"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 5
+    },
+    {
+      "id": "Q030",
+      "ms": 240.9,
+      "decision": "review",
+      "policy": null,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "verify_amount",
+        "find_policy",
+        "find_payments",
+        "verify_payment",
+        "inspect_all_pages",
+        "verify_policy",
+        "verify_evidence"
+      ],
+      "steps": [
+        "verify_amount",
+        "find_policy",
+        "verify_payment"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": false,
+          "refs": [
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Paid ID"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": null
+    },
+    {
+      "id": "Q031",
+      "ms": 222.1,
+      "decision": "approve",
+      "policy": 3,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Effective"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Paid ID"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 3
+    },
+    {
+      "id": "Q032",
+      "ms": 239.2,
+      "decision": "review",
+      "policy": 3,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_payments",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "inspect_all_pages",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_payments",
+        "verify_amount",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Effective"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": false,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 3
+    },
+    {
+      "id": "Q033",
+      "ms": 242.7,
+      "decision": "review",
+      "policy": 5,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              5,
+              "Effective"
+            ],
+            [
+              5,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              5,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": false,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Paid ID"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 5
+    },
+    {
+      "id": "Q034",
+      "ms": 2966.7,
+      "decision": "approve",
+      "policy": 2,
+      "ocr": [
+        {
+          "field": "Services",
+          "confidence": 96.54
+        },
+        {
+          "field": "Materials",
+          "confidence": 96.63
+        }
+      ],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "recover_fields",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "recover_fields",
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Effective"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Paid ID"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 2
+    },
+    {
+      "id": "Q035",
+      "ms": 267.4,
+      "decision": "review",
+      "policy": 4,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Effective"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": false,
+          "refs": [
+            [
+              2,
+              "Paid ID"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 4
+    },
+    {
+      "id": "Q036",
+      "ms": 274.3,
+      "decision": "review",
+      "policy": 5,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              5,
+              "Effective"
+            ],
+            [
+              5,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": false,
+          "refs": [
+            [
+              5,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Paid ID"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 5
+    },
+    {
+      "id": "Q037",
+      "ms": 220.9,
+      "decision": "review",
+      "policy": null,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "inspect_all_pages",
+        "verify_policy",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_amount",
+        "verify_payment"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": false,
+          "refs": [
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Paid ID"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": null
+    },
+    {
+      "id": "Q038",
+      "ms": 256.8,
+      "decision": "review",
+      "policy": 3,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Effective"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": false,
+          "refs": [
+            [
+              3,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Paid ID"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 3
+    },
+    {
+      "id": "Q039",
+      "ms": 222.8,
+      "decision": "approve",
+      "policy": 5,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              5,
+              "Effective"
+            ],
+            [
+              5,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              5,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Paid ID"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 5
+    },
+    {
+      "id": "Q040",
+      "ms": 205,
+      "decision": "approve",
+      "policy": 4,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Effective"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Paid ID"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 4
+    },
+    {
+      "id": "Q041",
+      "ms": 210.9,
+      "decision": "approve",
+      "policy": 2,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Effective"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Paid ID"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 2
+    },
+    {
+      "id": "Q042",
+      "ms": 238.4,
+      "decision": "review",
+      "policy": 3,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Effective"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": false,
+          "refs": [
+            [
+              3,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Paid ID"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 3
+    },
+    {
+      "id": "Q043",
+      "ms": 191.4,
+      "decision": "review",
+      "policy": 4,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Effective"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": false,
+          "refs": [
+            [
+              4,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Paid ID"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 4
+    },
+    {
+      "id": "Q044",
+      "ms": 175.6,
+      "decision": "review",
+      "policy": 3,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_payments",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "inspect_all_pages",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_payments",
+        "verify_amount",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Effective"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": false,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 3
+    },
+    {
+      "id": "Q045",
+      "ms": 192.9,
+      "decision": "review",
+      "policy": 5,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              5,
+              "Effective"
+            ],
+            [
+              5,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              5,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": false,
+          "refs": [
+            [
+              4,
+              "Paid ID"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 5
+    },
+    {
+      "id": "Q046",
+      "ms": 175.6,
+      "decision": "approve",
+      "policy": 4,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Effective"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Paid ID"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 4
+    },
+    {
+      "id": "Q047",
+      "ms": 176.7,
+      "decision": "approve",
+      "policy": 3,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Effective"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Paid ID"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 3
+    },
+    {
+      "id": "Q048",
+      "ms": 193.4,
+      "decision": "review",
+      "policy": null,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "verify_amount",
+        "find_policy",
+        "find_payments",
+        "verify_payment",
+        "inspect_all_pages",
+        "verify_policy",
+        "verify_evidence"
+      ],
+      "steps": [
+        "verify_amount",
+        "find_policy",
+        "verify_payment"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": false,
+          "refs": [
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Paid ID"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": null
+    },
+    {
+      "id": "Q049",
+      "ms": 3126.5,
+      "decision": "approve",
+      "policy": 4,
+      "ocr": [
+        {
+          "field": "Services",
+          "confidence": 96.54
+        },
+        {
+          "field": "Materials",
+          "confidence": 96.21
+        }
+      ],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "recover_fields",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "recover_fields",
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Effective"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Paid ID"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 4
+    },
+    {
+      "id": "Q050",
+      "ms": 221.1,
+      "decision": "review",
+      "policy": 3,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Effective"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": false,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Paid ID"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 3
+    },
+    {
+      "id": "Q051",
+      "ms": 208.7,
+      "decision": "review",
+      "policy": 2,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Effective"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": false,
+          "refs": [
+            [
+              2,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              5,
+              "Paid ID"
+            ],
+            [
+              5,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 2
+    },
+    {
+      "id": "Q052",
+      "ms": 193.6,
+      "decision": "approve",
+      "policy": 4,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Effective"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Paid ID"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 4
+    },
+    {
+      "id": "Q053",
+      "ms": 223.6,
+      "decision": "approve",
+      "policy": 2,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Effective"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Paid ID"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 2
+    },
+    {
+      "id": "Q054",
+      "ms": 226.9,
+      "decision": "review",
+      "policy": 5,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              5,
+              "Effective"
+            ],
+            [
+              5,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              5,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": false,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Paid ID"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 5
+    },
+    {
+      "id": "Q055",
+      "ms": 190.7,
+      "decision": "review",
+      "policy": 3,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Effective"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": false,
+          "refs": [
+            [
+              2,
+              "Paid ID"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 3
+    },
+    {
+      "id": "Q056",
+      "ms": 227.2,
+      "decision": "approve",
+      "policy": 3,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Effective"
+            ],
+            [
+              3,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              3,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Paid ID"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 3
+    },
+    {
+      "id": "Q057",
+      "ms": 3023.8,
+      "decision": "approve",
+      "policy": 2,
+      "ocr": [
+        {
+          "field": "Services",
+          "confidence": 96.5
+        },
+        {
+          "field": "Materials",
+          "confidence": 96.63
+        }
+      ],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "recover_fields",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "recover_fields",
+        "verify_amount",
+        "find_policy",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Effective"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Paid ID"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "approve",
+      "correct": true,
+      "expected_policy": 2
+    },
+    {
+      "id": "Q058",
+      "ms": 233.3,
+      "decision": "review",
+      "policy": 2,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_payments",
+        "verify_amount",
+        "find_policy",
+        "verify_policy",
+        "inspect_all_pages",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_payments",
+        "verify_amount",
+        "verify_policy"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Effective"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": false,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 2
+    },
+    {
+      "id": "Q059",
+      "ms": 204.9,
+      "decision": "review",
+      "policy": null,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "inspect_all_pages",
+        "verify_policy",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_amount",
+        "verify_payment"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": false,
+          "refs": [
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              2,
+              "Paid ID"
+            ],
+            [
+              2,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": null
+    },
+    {
+      "id": "Q060",
+      "ms": 258.9,
+      "decision": "review",
+      "policy": 5,
+      "ocr": [],
+      "issues": [],
+      "tools": [
+        "observe_packet",
+        "find_policy",
+        "verify_policy",
+        "verify_amount",
+        "find_payments",
+        "verify_payment",
+        "verify_evidence"
+      ],
+      "steps": [
+        "find_policy",
+        "verify_policy",
+        "verify_amount"
+      ],
+      "checks": [
+        {
+          "name": "Invoice identity",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Applicable policy",
+          "passed": true,
+          "refs": [
+            [
+              5,
+              "Effective"
+            ],
+            [
+              5,
+              "Supplier"
+            ],
+            [
+              1,
+              "Supplier"
+            ],
+            [
+              1,
+              "Issued"
+            ]
+          ]
+        },
+        {
+          "name": "Spending limit",
+          "passed": false,
+          "refs": [
+            [
+              5,
+              "Limit"
+            ],
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Invoice arithmetic",
+          "passed": true,
+          "refs": [
+            [
+              1,
+              "Total"
+            ],
+            [
+              1,
+              "Services"
+            ],
+            [
+              1,
+              "Materials"
+            ],
+            [
+              1,
+              "Currency"
+            ]
+          ]
+        },
+        {
+          "name": "Payment history",
+          "passed": true,
+          "refs": [
+            [
+              4,
+              "Paid ID"
+            ],
+            [
+              4,
+              "Supplier"
+            ],
+            [
+              1,
+              "Invoice ID"
+            ],
+            [
+              1,
+              "Supplier"
+            ]
+          ]
+        }
+      ],
+      "gold": "review",
+      "correct": true,
+      "expected_policy": 5
+    }
+  ]
+}

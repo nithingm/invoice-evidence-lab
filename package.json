@@ -1,0 +1,6 @@
+{
+  "name":"invoice-evidence-lab",
+  "private":true,
+  "type":"module",
+  "scripts":{"test":"node --test tests/*.mjs","serve":"python -m http.server 8080 --bind 127.0.0.1"}
+}
