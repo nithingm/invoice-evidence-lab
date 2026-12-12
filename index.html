@@ -16,11 +16,20 @@
 <a class="repo" href="https://github.com/nithingm/invoice-evidence-lab" target="_blank" rel="noopener">GitHub ↗</a>
 </div></header>
 <main class="wrap">
+<section id="batch" hidden>
+<div class="heading"><div><h1>Check a batch</h1><p>Hold both copies when a supplier bills twice under the same invoice ID.</p></div>
+<div class="actions"><button id="example-batch">Try six examples</button><button class="primary" id="choose-batch">Open PDFs</button></div></div>
+<input type="file" id="batch-files" multiple accept="application/pdf,.pdf" hidden>
+<div class="toolbar"><strong id="batch-summary" role="status"></strong><div class="actions"><button id="batch-export" disabled>Export findings</button><button id="end-batch">Close batch</button></div></div>
+<div id="matches" class="card" hidden></div>
+<p class="footnote">2 to 10 PDFs in the sample format, up to 12 MB each. Files stay in this tab. Closing the batch removes its holds.</p>
+</section>
 <div id="case">
 <div class="heading">
-<div><h1>Check an invoice</h1><p>Inspect the evidence behind each recommendation. PDFs stay in your browser.</p></div>
+<div><h1>Check an invoice</h1><p>Catch duplicate bills, wrong totals and missing evidence. PDFs stay in your browser.</p></div>
+<div class="actions"><button id="open-batch">Check a batch</button>
 <button class="primary" id="open"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Open PDF</button>
-<input type="file" id="file" accept="application/pdf,.pdf" hidden>
+</div><input type="file" id="file" accept="application/pdf,.pdf" hidden>
 </div>
 <div class="toolbar">
 <div class="pick"><span class="label">Example</span><select aria-label="Example packet" id="samples"></select><button aria-label="Previous example" id="prev">←</button><button aria-label="Next example" id="next">→</button></div>

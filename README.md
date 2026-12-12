@@ -1,5 +1,7 @@
 # Invoice Evidence Lab
 
+[Check a batch](https://nithingm.github.io/invoice-evidence-lab/#batch) to catch a second copy of an unpaid bill. Both copies pass the individual checks. The batch holds both, links their source evidence and exports a JSON report. Matching uses normalized supplier and invoice ID within the open batch. Unreadable files block clearance until the batch is complete.
+
 **[Run the live demo](https://nithingm.github.io/invoice-evidence-lab/)** · [Try OCR](https://nithingm.github.io/invoice-evidence-lab/#Q026) · [Inspect a wrong total](https://nithingm.github.io/invoice-evidence-lab/#Q023) · [Compare language models](model_eval/README.md)
 
 A $778.48 invoice is below its $804.77 spending limit. Should it clear? In [Q021](https://nithingm.github.io/invoice-evidence-lab/#Q021), the agent finds the same invoice ID on page 2 of the payment ledger. Select **Payment history** to compare the two fields, open **Run trace** to inspect the tools, then record a **Human review** decision.

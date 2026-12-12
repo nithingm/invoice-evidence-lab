@@ -67,13 +67,13 @@ function readField(page, field, useOcr = true) {
   } : null;
 }
 
-function supplier(value) {
+export function supplier(value) {
   const key = text(value).normalize("NFC").replace(/\s+/g, " ");
   if (!/^[\p{L}\p{N}][\p{L}\p{N} .&'’(),/_-]{0,99}$/u.test(key)) return null;
   return key.toLowerCase();
 }
 
-function invoiceId(value) {
+export function invoiceId(value) {
   const key = text(value);
   return /^[a-z0-9][a-z0-9._/-]{0,79}$/i.test(key) && /\d/.test(key) ? key.toUpperCase() : null;
 }

@@ -1,4 +1,11 @@
 *{box-sizing:border-box}
+#matches>div{display:grid;grid-template-columns:44px 1fr 1.7fr auto;align-items:center;gap:16px;padding:18px 20px;overflow-wrap:anywhere}
+#matches>div+div{border-top:1px solid var(--line)}
+#matches small{display:block;color:var(--sub);margin-top:4px}
+#matches b{color:var(--teal)}
+#matches .held{color:var(--amber)}
+#batch .footnote{margin-top:15px}
+@media(max-width:800px){#matches>div{grid-template-columns:1fr auto;gap:10px;padding:15px}#matches .label{display:none}#matches .finding{grid-column:1/-1;grid-row:2}.heading{flex-wrap:wrap}}
 :root{--ink:#162f37;--sub:#53696e;--deep:#0f3038;--teal:#096854;--line:#d8e2df;--amber:#a04722;--mint:#ecf8f3}
 body{margin:0;background:#f4f6f5;color:var(--ink);font:15px/1.5 'Segoe UI',Arial,sans-serif}
 [hidden]{display:none!important}button,select,textarea,.button{appearance:auto;cursor:pointer;border-radius:8px;background:white;font:600 14px/1.3 inherit;color:inherit;border:1px solid var(--line);padding:10px 14px;min-height:40px;max-width:100%;font-family:inherit;font-size:14px;font-weight:600}

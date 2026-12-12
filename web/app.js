@@ -1,6 +1,7 @@
 import {analyze} from './pipeline.js'
 import {ReviewBook} from './reviews.js'
 import {RunTrace} from './trace.js'
+import {reconcile,summarize} from './batch.js'
 
 const el = id=>document.getElementById(id)
 const node = (tag, text='', cls='')=>{
@@ -36,6 +37,10 @@ let examples=[], current=null, controller=null, lastInput=null, loading=false, s
 const sampleMap=new Map()
 
 function tab(name) {
+  if(name==='case'&&!lastInput&&sampleMap.size)return inspect('Q021')
+  if(name==='batch')history.replaceState(null,'','#batch')
+  else if(location.hash==='#batch')history.replaceState(null,'',current?.sample?'#'+current.sample:location.pathname)
+  el('batch').hidden=name!=='batch'
   for(const btn of document.querySelectorAll('[data-tab]')) {
     const active=btn.dataset.tab===name
     el(btn.dataset.tab).hidden=!active
@@ -67,12 +72,101 @@ function message(text,working=false) {
   if(working)box.append(button('Cancel',()=>controller?.abort()))
 }
 
+let batch=[], batchController=null
+const batchHold=()=>batchController?'Batch checks in progress.':batch.find(r=>r.hash===current?.hash)?.hold
+
+async function readPacket(input,signal,trace,onProgress) {
+  const sample=typeof input==='string'?input:null
+  let file=input
+  if(sample) {
+    if(!sampleMap.has(sample))throw Error('Invalid packet')
+    file=await trace.measure('example.fetch',async()=>{
+      const res=await fetch('packets/'+sample+'.pdf',{signal})
+      if(!res.ok)throw Error('Example unavailable')
+      return res.blob()
+    })
+  }
+  return analyze(file,{sample,expected:sampleMap.get(sample)?.sha256,signal,trace,onProgress})
+}
+
+function updateBatch(busy) {
+  for(const id of ['choose-batch','example-batch'])el(id).disabled=busy
+  el('batch-export').disabled=busy||!batch.length
+  el('open-batch').textContent=batch.length||busy?'Back to batch':'Check a batch'
+  if(current)drawRun()
+}
+
+async function checkBatch(inputs) {
+  const status=el('batch-summary'), list=el('matches')
+  if(inputs.length<2||inputs.length>10){
+    status.textContent='Choose 2 to 10 files. Existing results are unchanged.'
+    return
+  }
+  batchController=new AbortController()
+  const {signal}=batchController
+  batch=[]
+  list.hidden=true
+  list.replaceChildren()
+  updateBatch(true)
+  const rows=[]
+  for(const input of inputs){
+    const name=typeof input==='string'?input+'.pdf':input.name
+    status.textContent='Reading '+(rows.length+1)+' of '+inputs.length+'…'
+    try {
+      rows.push({input,name,...summarize(await readPacket(input,signal,new RunTrace()))})
+    } catch {
+      if(signal.aborted)return
+      rows.push({input,name,issues:[],decision:'unreadable'})
+    }
+    if(signal.aborted)return
+  }
+  batch=reconcile(rows)
+  batchController=null
+  for(const row of batch){
+    const line=node('div'), info=node('div'), finding=node('div','','finding')
+    info.append(node('strong',row.invoice||row.name),node('small',[row.supplier,row.invoice&&row.name].filter(Boolean).join(' · ')))
+    const title=row.matches.length?'Duplicate · rows '+[row.row,...row.matches].sort((a,b)=>a-b).join(', '):
+      row.clear?'Checks passed':!row.hash?'Unreadable':'Needs review'
+    finding.append(node('b',title,row.clear?'':'held'),node('small',row.matches.length?'Same supplier and invoice ID. All copies held.':
+      row.issues[0]||row.hold||'No match in this batch or the payment ledger.'))
+    line.append(node('span',String(row.row).padStart(2,'0'),'label'),info,finding)
+    if(row.hash)line.append(button('Inspect →',()=>{inspect(row.input);window.scrollTo(0,0)}))
+    list.append(line)
+  }
+  const clear=batch.filter(r=>r.clear).length
+  status.textContent=clear+' passed · '+(batch.length-clear)+' held · '+batch.filter(r=>r.matches.length).length+' duplicate rows'
+  list.hidden=false
+  updateBatch(false)
+}
+const exampleBatch=()=>checkBatch(['Q022','Q021','Q023','Q022','Q027','Q028'])
+function openBatch(){
+  tab('batch')
+  if(!batch.length&&!batchController)exampleBatch()
+}
+el('open-batch').onclick=openBatch
+el('example-batch').onclick=exampleBatch
+el('choose-batch').onclick=()=>el('batch-files').click()
+el('batch-files').onchange=e=>{
+  const files=Array.from(e.target.files)
+  e.target.value=''
+  if(files.length)checkBatch(files)
+}
+el('batch-export').onclick=()=>download(batch.map(({input,...facts})=>facts),'batch-findings')
+el('end-batch').onclick=()=>{
+  batchController?.abort()
+  batchController=null
+  batch=[]
+  el('matches').replaceChildren()
+  updateBatch(false)
+  tab('case')
+}
+
 async function inspect(input) {
   controller?.abort()
   controller=new AbortController()
   const {signal}=controller
-  tab('case')
   lastInput=input
+  tab('case')
   loading=true
   current=null
   el('review-form').reset()
@@ -82,23 +176,15 @@ async function inspect(input) {
   const trace=new RunTrace()
   message('Reading PDF in this browser…',true)
   try {
-    let file=input
-    if(sample) {
-      if(!sampleMap.has(sample))throw Error('Invalid packet')
-      file=await trace.measure('example.fetch',async()=>{
-        const res=await fetch('packets/'+sample+'.pdf',{signal})
-        if(!res.ok)throw Error('Example unavailable')
-        return res.blob()
-      })
-    }
-    const run=await analyze(file,{sample,expected:sampleMap.get(sample)?.sha256,signal,trace,onProgress:e=>{
+    const run=await readPacket(input,signal,trace,e=>{
       if(!signal.aborted)el('notice').firstChild.textContent=e.message || 'Analyzing page '+e.page+'…'
-    }})
+    })
     if(signal.aborted)return
     current=run
     book.record(run,'pending')
     drawRun()
     refreshCount()
+    if(!el('batch').hidden)return
     if(sample)history.replaceState(null,'','#'+sample)
     else history.replaceState(null,'',location.pathname)
   } catch(e) {
@@ -195,11 +281,20 @@ function drawRun() {
   el('verdict').textContent=review?'Needs human review':'Checks passed'
   el('verdict').classList.toggle('warn',review)
   el('reason').textContent=failed>=0?result.checks[failed].note:'The total, effective policy and payment record support this invoice.'
+  const hold=batchHold()
+  el('action').querySelector('[value=approve]').disabled=!!hold
+  if(hold){
+    if(el('action').value==='approve')el('action').value=''
+    el('verdict').textContent='Batch hold'
+    el('verdict').classList.add('warn')
+    el('reason').textContent=hold
+  }
   const ocr=pages.reduce((n,p)=>n+(p.ocr?.length||0),0)
   const stats=[pages.length+' pages',ms(trace.ms),ocr?ocr+' OCR fields':'PDF text','$0 API cost']
   el('stats').replaceChildren(...stats.map(t=>node('span',t)))
   el('pages').replaceChildren(...pages.map(p=>new Option(p.page+' / '+(p.title||'Document page'),p.page)))
   selected=failed>=0?failed:Math.max(0,result.checks.findIndex(c=>c.title.toLowerCase().includes('limit')))
+  if(hold)selected=Math.max(0,result.checks.findIndex(c=>c.title==='Invoice identity'))
   showChecks()
   showTrace()
   showHistory()
@@ -305,6 +400,7 @@ el('close').onclick=()=>el('large').close()
 el('review').onclick=()=>pane('decision')
 el('review-form').onsubmit=e=>{
   e.preventDefault()
+  if(batchHold()&&el('action').value==='approve')return
   if(!el('note').value.trim()){el('note').focus();return}
   book.record(current,el('action').value,el('note').value)
   e.target.reset()
@@ -329,6 +425,10 @@ async function init() {
     el('samples').add(new Option(c.id+' · '+c.scenario,c.id))
   }
   refreshCount()
-  if(!lastInput)inspect(sampleMap.has(location.hash.slice(1))?location.hash.slice(1):'Q021')
+  if(!lastInput){
+    const target=location.hash.slice(1)
+    if(target==='batch')openBatch()
+    else inspect(sampleMap.has(target)?target:'Q021')
+  }
 }
 init().catch(()=>message('Examples unavailable. Open a PDF to start a local run.'))

@@ -78,6 +78,27 @@ def smoke(browser, url, screenshots=False):
     page.wait_for_selector('#work:visible')
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth')<=390
+    page.click('#open-batch')
+    page.wait_for_selector('#matches:visible')
+    assert '1 passed · 5 held · 2 duplicate rows' in page.inner_text('#batch-summary')
+    assert page.evaluate('document.documentElement.scrollWidth')<=390
+    page.locator('#matches button').first.click()
+    page.wait_for_selector('#work:visible')
+    assert 'Batch hold' in page.inner_text('#verdict')
+    assert page.locator('#action option[value=approve]').is_disabled()
+    page.click('#open-batch')
+    payload=(ROOT/'packets/Q022.pdf').read_bytes()
+    page.set_input_files('#batch-files',[
+        {'name':f'private-{i}.pdf','mimeType':'application/pdf','buffer':data}
+        for i,data in enumerate([payload,payload,b'bad file',(ROOT/'packets/Q028.pdf').read_bytes()])])
+    page.locator('#matches').filter(has_text='Unreadable').wait_for()
+    with page.expect_download() as dl:
+        page.click('#batch-export')
+    report=json.loads(dl.value.path().read_bytes())
+    assert report[0]['matches']==[2] and not any(r['clear'] for r in report)
+    assert 'private-' not in page.evaluate('JSON.stringify(localStorage)')
+    page.click('#end-batch')
+    assert not page.locator('#action option[value=approve]').is_disabled()
     for method,value in requests:
         parts=urlsplit(value)
         if parts.scheme in ('http','https'):
