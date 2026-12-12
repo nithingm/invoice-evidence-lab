@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Evidence Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;background:#f5f6f3;color:#162f35}
+main,header>div{max-width:1130px;margin:auto;padding:0 28px}
+header{background:#102e35;color:white}header>div,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header>div{padding-block:17px}header strong{letter-spacing:-.4px;font-size:18px}header a{color:#bde9df;text-decoration:none;font-size:14px}
+h1{font-size:clamp(29px,3vw,41px);line-height:1.12;letter-spacing:-1.6px;margin:9px 0 10px}p{margin:4px 0;color:#53676c}
+.intro{padding:30px 0 23px}.tag,label,th{font:bold 11px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#46726d}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid #d9e1dc;border-radius:12px}
+.metrics div{padding:16px 20px;border-right:1px solid #e2e7e3}.metrics div:last-child{border:none}
+.metrics b{display:block;font-size:26px;line-height:1.25;letter-spacing:-1px;color:#166953}
+.metrics small,.muted{color:#647779;font-size:13px}.metrics span{display:block;font-weight:600;font-size:14px}
+nav{margin:26px 0 14px;flex-wrap:wrap}button,select{font:inherit;color:inherit;background:white;padding:9px 14px;border-radius:7px;border:1px solid #ced9d4;cursor:pointer;min-height:42px}button:hover{background:#e2ece8}
+nav .row{gap:6px}select{max-width:100%;font-weight:600}h2{font-size:20px;letter-spacing:-.5px;margin:0}
+.workspace{display:grid;grid-template-columns:1.08fr 1fr;gap:16px}section{background:white;border:1px solid #d9e1dc;border-radius:12px;min-width:0;padding:20px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.choice{padding:13px;background:#f5f7f6;border-radius:8px}.choice strong{display:block;font-size:20px}.choice small{display:block;color:#4f6569}
+.bad{color:#b34224}.good{color:#166953}.hint{color:#324e55;margin:0 0 13px;font-size:14px;min-height:40px}
+#steps{display:grid;gap:5px}#steps button{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;border-color:transparent;padding:10px}
+#steps button[aria-pressed=true]{border-color:#91b3aa;background:#edf6f3}#steps b{font-size:14px}#steps span small{display:block;line-height:1.35;color:#52676c;margin-top:3px}
+.icon{border-radius:50%;background:#dff4ea;color:#156551;text-align:center;width:23px;height:23px;font-weight:bold}
+.icon.fail{background:#ffe7de;color:#b13b19}#steps button>small{color:#51666a}
+.paper{background:#eff2ef;padding:16px;position:relative}.paper .row{padding:0 3px 12px}
+#sheet{position:relative;max-width:420px;margin:auto;box-shadow:0 3px 14px #20383812}img{display:block;width:100%;aspect-ratio:1}
+#mark{position:absolute;border:2px solid #dd7e16;border-radius:4px;background:#ffba3525;left:4%;right:4%}
+#source{font-size:13px;color:#42585c;text-align:center;padding-top:12px}
+details{margin:16px 0;border:1px solid #d8dfdc;background:white;padding:15px 21px;border-radius:10px}summary{cursor:pointer;font-weight:bold}details p{margin:10px 0}
+table{border-collapse:collapse;width:100%;margin-top:12px}td,th{text-align:left;border-bottom:1px solid #e1e5e4;padding:8px}footer{margin:18px 0 28px;color:#56706e;font-size:13px}
+@media(max-width:760px){main,header>div{padding-inline:15px}.metrics{grid-template-columns:1fr 1fr}.metrics div{padding:12px}.metrics span{font-size:12px}.workspace{grid-template-columns:1fr}nav .row{width:100%}nav select{min-width:0;flex:1}section{padding:13px}header strong{font-size:16px}header a{font-size:12px}#steps button{padding:8px;gap:8px}table{font-size:12px}td,th{padding:5px}}
+</style></head>
+<body><header><div><strong>Invoice Evidence Lab</strong><a href="https://github.com/nithingm/invoice-evidence-lab">Source on GitHub ↗</a></div></header>
+<main>
+<div class="intro"><div class="tag">Document retrieval &nbsp; / &nbsp; 40 synthetic test cases</div>
+<h1>Which invoices need a second look?</h1>
+<p>Compare a nearest-policy lookup with a workflow that checks dates, totals and payment history.</p></div>
+<div class="metrics" id="metrics"></div>
+<nav><h2>Explore the evidence</h2><div class="row"><button id="prev" aria-label="Previous case">←</button><select id="cases" aria-label="Test case"></select><button id="next" aria-label="Next case">→</button></div></nav>
+<div class="workspace">
+<section><div class="row"><h2 id="scenario"></h2><span id="gold" class="muted"></span></div>
+<div id="choices" class="choices"></div><p class="hint" id="hint"></p><div class="tag">Select a check to see its source</div><div id="steps"></div></section>
+<section class="paper"><div class="row"><span class="tag">Source PDF</span><select id="pages" aria-label="Document page"></select></div><div id="sheet"><img id="preview" alt=""><div id="mark"></div></div><div id="source" aria-live="polite"></div></section>
+</div>
+<details><summary>How the comparison works</summary>
+<p>Both paths read the same PDF. FAISS ranks candidate pages by cosine similarity of TF-IDF vectors. The baseline applies the nearest policy limit. The checked path selects the latest applicable supplier policy, adds the line items and checks for duplicate payments. Any failed check triggers review.</p>
+<table><thead><tr><th>Metric</th><th>Baseline</th><th>Checked</th></tr></thead><tbody id="numbers"></tbody></table>
+<p>These are recorded runs on a controlled template. Four held-out invoices per scenario share layouts with development cases. Image-only line items intentionally go to review. No model calls or paid APIs are involved. Local compute and human review costs are excluded.</p></details>
+<footer>Built by Nithin George Mathew &nbsp; · &nbsp; Synthetic documents only &nbsp; · &nbsp; No uploads or payment actions</footer></main>
+<script>
+const data=/*RESULTS*/null;
+const el=id=>document.getElementById(id);
+const rows=data.cases, first=data.summary.baseline, last=data.summary.checked;
+const measures=[['Correct decisions','correct','total'],['Unsupported approvals','unsupported','unsafe'],['Policies found','hits','policies'],['Unnecessary reviews','unnecessary','safe']];
+function ratio(r,k,n){return r[k]+' / '+r[n]}
+for(const [label,k,n] of measures){
+ el('metrics').innerHTML+='<div><span>'+label+'</span><b>'+ratio(last,k,n)+'</b><small>Baseline '+ratio(first,k,n)+'</small></div>';
+ el('numbers').innerHTML+='<tr><td>'+label+'</td><td>'+ratio(first,k,n)+'</td><td>'+ratio(last,k,n)+'</td></tr>';
+}
+el('numbers').innerHTML+='<tr><td>p95 latency</td><td>'+first.p95_ms+' ms</td><td>'+last.p95_ms+' ms</td></tr>';
+rows.forEach((c,i)=>el('cases').add(new Option(c.id+'  /  '+c.scenario,i)));
+let row;
+function showPage(p,field){
+ const page=row.pages[p-1], mark=el('mark');
+ el('pages').value=p;
+ el('preview').src='data:image/png;base64,'+page.png;
+ el('preview').alt=page.title+' '+JSON.stringify(page.fields);
+ const box=field==='Scan'?[0,214,0,282]:page.boxes[field];
+ mark.hidden=!box;
+ if(box){mark.style.top=(box[1]-5)/4.2+'%';mark.style.height=(box[3]-box[1]+11)/4.2+'%'}
+ el('source').textContent='Page '+p+' of '+row.pages.length+(field?'  ·  '+field+'  ·  '+(page.fields[field]||'Image only'):'');
+}
+function pick(i){
+ for(const [j,b] of [...el('steps').children].entries()) b.setAttribute('aria-pressed',j===i);
+ const step=row.checked.checks[i];showPage(step.page,step.field);
+}
+function show(i){
+ i=(i+rows.length)%rows.length;
+ row=rows[i];el('cases').value=i;
+ el('scenario').textContent=row.scenario;el('gold').textContent='Expected: '+row.gold;
+ el('choices').replaceChildren();el('pages').replaceChildren();el('steps').replaceChildren();
+ for(const [key,label] of [['baseline','Nearest policy'],['checked','With checks']]){
+ const r=row[key],ok=r.decision===row.gold;
+ el('choices').innerHTML+='<div class="choice"><small>'+label+'</small><strong class="'+(ok?'good':'bad')+'">'+(r.decision==='approve'?'Approve':'Review')+'</strong><small>'+(ok?'Correct':'Incorrect')+' · '+(r.policy_page?'Policy p. '+r.policy_page:'No valid policy')+'</small></div>';
+ }
+ row.pages.forEach(p=>el('pages').add(new Option(p.page+' / '+p.title,p.page)));
+ let fail=row.checked.checks.findIndex(t=>!t.passed);
+ el('hint').textContent=fail<0?'The invoice is within the applicable limit, the amounts reconcile and no payment matches.':row.checked.decision!==row.gold?'A valid invoice goes to review. The parser cannot read the image-only lines.':row.checked.checks[fail].note+' A person needs to verify this invoice.';
+ row.checked.checks.forEach((t,j)=>{
+ let b=document.createElement('button');
+ b.innerHTML='<span class="icon '+(t.passed?'':'fail')+'">'+(t.passed?'✓':'!')+'</span><span><b>'+t.title+'</b><small>'+t.note+'</small></span><small>p. '+t.page+'</small>';
+ b.onclick=()=>pick(j);el('steps').append(b);
+ });
+ pick(fail<0?1:fail);
+}
+el('cases').onchange=e=>show(+e.target.value);
+el('prev').onclick=()=>show(+el('cases').value-1);
+el('next').onclick=()=>show(+el('cases').value+1);
+el('pages').onchange=e=>{for(const b of el('steps').children)b.setAttribute('aria-pressed',false);showPage(+e.target.value)};
+const requested=rows.findIndex(r=>r.id===location.hash.slice(1));
+show(requested>=0?requested:rows.findIndex(r=>r.scenario==='Already paid'&&r.baseline.decision==='approve'));
+</script></body></html>
